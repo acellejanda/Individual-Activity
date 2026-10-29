@@ -6,19 +6,35 @@ use App\Http\Controllers\Controller;
 use App\Http\Resources\V1\UserResource;
 use App\Models\User;
 
-class AuthorsController extends Controller
+class AuthorsController extends APIController
 {
-    // Get authors with at least one product
-    public function index()
-    {
+   
+public function index()
+{
+        // Load products only when requested
+        if ($this->include('products')) {
+            return UserResource::collection(
+                User::has('products')
+                    ->with('products')
+                    ->paginate()
+            );
+        }
+
         return UserResource::collection(
-            User::has('products')->paginate(15)
+            User::has('products')->paginate()
         );
     }
 
-    // Get one author
     public function show(User $author)
     {
+        // Load products only when requested
+        if ($this->include('products')) {
+            return new UserResource(
+                $author->load('products')
+            );
+        }
+
         return new UserResource($author);
     }
+
 }

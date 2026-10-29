@@ -6,6 +6,7 @@ use App\Http\Controllers\Api\V1\ProductController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\V1\AuthorsController;
 
+
 // Public authentication routes
 Route::prefix('auth')->group(function () {
     Route::post('register', [AuthController::class, 'register']);
@@ -14,13 +15,14 @@ Route::prefix('auth')->group(function () {
 
 // Protected routes
 Route::middleware('auth:api')->group(function () {
-    Route::prefix('auth')->group(function () {
-        Route::get('me', [AuthController::class, 'me']);
-        Route::post('refresh', [AuthController::class, 'refresh']);
-        Route::post('logout', [AuthController::class, 'logout']);
-    });
+
+    Route::apiResource('products', ProductController::class)
+        ->only(['index', 'show']);
+
+    Route::apiResource('authors', AuthorsController::class)
+        ->only(['index', 'show']);
 
    // Authors routes: list and show
-Route::apiResource('authors', AuthorsController::class)
+Route::apiResource('products', ProductController::class)
     ->only(['index', 'show']);
 });
