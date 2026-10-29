@@ -4,6 +4,7 @@
 use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\ProductController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Api\V1\AuthorsController;
 
 // Public authentication routes
 Route::prefix('auth')->group(function () {
@@ -19,5 +20,7 @@ Route::middleware('auth:api')->group(function () {
         Route::post('logout', [AuthController::class, 'logout']);
     });
 
-    Route::apiResource('products', ProductController::class)->only(['index', 'show']);
+   // Authors routes: list and show
+Route::apiResource('authors', AuthorsController::class)
+    ->only(['index', 'show']);
 });
