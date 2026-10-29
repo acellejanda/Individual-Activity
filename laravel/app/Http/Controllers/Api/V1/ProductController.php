@@ -2,38 +2,29 @@
 
 namespace App\Http\Controllers\Api\V1;
 
-use App\Http\Controllers\Controller;
 use App\Models\Product;
 use App\Http\Resources\V1\ProductResource;
-
+use App\Http\Filters\V1\ProductFilter;
 
 class ProductController extends APIController
 {
-    
-public function index()
-{
-            // Load authors only when requested
-            if ($this->include('author')) {
-                return ProductResource::collection(
-                    Product::with('author')->paginate()
-                );
-            }
+    // GET /api/v1/products
+    public function index(ProductFilter $filters)
+    {
+        return ProductResource::collection(
+            Product::filter($filters)->paginate()
+        );
+    }
 
-            return ProductResource::collection(
-                Product::paginate()
+    // GET /api/v1/products/{product}
+    public function show(Product $product)
+    {
+        if ($this->include('author')) {
+            return new ProductResource(
+                $product->load('author')
             );
         }
 
-        public function show(Product $product)
-        {
-            // Load author only when requested
-            if ($this->include('author')) {
-                return new ProductResource(
-                    $product->load('author')
-                );
-            }
-
-            return new ProductResource($product);
-        }
-
+        return new ProductResource($product);
+    }
 }

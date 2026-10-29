@@ -6,6 +6,8 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use App\Http\Filters\V1\QueryFilter;
+use Illuminate\Database\Eloquent\Builder;
 
 /**
  * A Product that belongs to a user (its author).
@@ -18,13 +20,22 @@ class Product extends Model
     use HasFactory;
 
     
-/**
- * The user who owns this product.
- */
-public function author(): BelongsTo
-{
-    return $this->belongsTo(User::class, 'user_id');
-}
+    /**
+     * The user who owns this product.
+     */
+    public function author(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'user_id');
+    }
+    
+    /**
+     * Apply filters from the URL.
+     */
+    public function scopeFilter(Builder $builder, QueryFilter $filters): Builder
+    {
+        return $filters->apply($builder);
+    }
+
 
 }
 
