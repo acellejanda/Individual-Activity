@@ -19,5 +19,5 @@ Route::middleware('auth:api')->group(function () {
         Route::post('logout', [AuthController::class, 'logout']);
     });
 
-    Route::apiResource('products', ProductController::class)->only(['index']);
+    Route::apiResource('products', ProductController::class)->only(['index', 'show']);
 });
