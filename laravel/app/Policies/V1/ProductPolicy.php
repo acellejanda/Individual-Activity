@@ -13,9 +13,13 @@ class ProductPolicy
 {
     public function store(User $user): bool
     {
+        $author = request()->route('user');
+        $authorId = $author instanceof User
+            ? $author->getKey()
+            : (int) request()->input('data.relationships.user.data.id');
+
         return $user->tokenCan(Abilities::CreateProduct)
-            || ($user->tokenCan(Abilities::CreateOwnProduct)
-                && $user->id === (int) request()->input('data.relationships.user.data.id'));
+            || ($user->tokenCan(Abilities::CreateOwnProduct) && $user->id === $authorId);
     }
 
     public function update(User $user, Product $product): bool

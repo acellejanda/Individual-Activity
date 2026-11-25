@@ -30,7 +30,15 @@ Route::middleware('auth:api')->group(function () {
         ->only(['index', 'show']);
 
     // Products of one user: GET /users/{user}/products
-    Route::apiResource('users.products', UserProductsController::class)->only(['index']);
+    Route::apiResource('users.products', UserProductsController::class)
+        ->only(['index', 'store', 'destroy'])
+        ->scoped(); // the product must belong to the user in the URL (otherwise 404)
+
+    // PUT and PATCH use our own method names, so they are registered by hand
+    Route::put('users/{user}/products/{product}', [UserProductsController::class, 'replace'])
+        ->scopeBindings();
+    Route::patch('users/{user}/products/{product}', [UserProductsController::class, 'update'])
+        ->scopeBindings();
 
    // Authors routes: list and show
 Route::apiResource('products', ProductController::class)
