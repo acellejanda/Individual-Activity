@@ -20,6 +20,9 @@ Route::middleware('auth:api')->group(function () {
     Route::apiResource('products', ProductController::class)
         ->only(['index', 'show', 'store', 'destroy']);
 
+    // PUT replaces the whole product (our own method name: replace)
+    Route::put('products/{product}', [ProductController::class, 'replace']);
+
     Route::apiResource('authors', AuthorsController::class)
         ->only(['index', 'show']);
 
