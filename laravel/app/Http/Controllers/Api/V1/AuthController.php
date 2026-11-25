@@ -11,11 +11,20 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use PHPOpenSourceSaver\JWTAuth\JWTGuard;
 
+/**
+ * @group Authentication
+ */
 class AuthController extends Controller
 {
     use ApiResponses;
 
-    // Register a new user
+    /**
+     * Register
+     *
+     * Create an account and receive a Bearer token.
+     *
+     * @unauthenticated
+     */
     public function register(RegisterUserRequest $request)
     {
         $user = User::create([
@@ -35,7 +44,13 @@ class AuthController extends Controller
         );
     }
 
-    // Login user
+    /**
+     * Log in
+     *
+     * Exchange your email and password for a Bearer token.
+     *
+     * @unauthenticated
+     */
     public function login(LoginUserRequest $request)
     {
         $credentials = $request->only('email', 'password');

@@ -28,11 +28,11 @@ class StoreProductRequest extends BaseProductRequest
             'data.attributes.description' => 'required|string',
             'data.attributes.status' => 'required|string|in:A,C,H,X',
             // Default: the author must be the logged-in user
-            $userIdAttr => $userRule . '|size:' . $user->id,
+            $userIdAttr => $user ? $userRule . '|size:' . $user->id : $userRule,
         ];
 
         // Only the broad ability lifts the restriction (managers)
-        if ($user->tokenCan(Abilities::CreateProduct)) {
+        if ($user?->tokenCan(Abilities::CreateProduct)) {
             $rules[$userIdAttr] = $userRule;
         }
 
@@ -50,5 +50,33 @@ class StoreProductRequest extends BaseProductRequest
                 'user' => $this->route('user')->getKey(),
             ]);
         }
+    }
+
+    public function bodyParameters(): array
+    {
+        $userIdAttr = $this->routeIs('products.store')
+            ? 'data.relationships.user.data.id'
+            : 'user';
+
+        return [
+            'data.attributes.product' => [
+                'description' => 'The name of the product.',
+                'example' => 'Wireless keyboard',
+            ],
+            'data.attributes.description' => [
+                'description' => 'A description of the product.',
+                'example' => 'A compact wireless keyboard with backlit keys.',
+            ],
+            'data.attributes.status' => [
+                'description' => 'The product status. Allowed values are A, C, H, and X.',
+                'example' => 'A',
+            ],
+            $userIdAttr => [
+                'description' => $userIdAttr === 'user'
+                    ? 'The author ID taken from the URL.'
+                    : 'The ID of the user who will own the product.',
+                'example' => 1,
+            ],
+        ];
     }
 }

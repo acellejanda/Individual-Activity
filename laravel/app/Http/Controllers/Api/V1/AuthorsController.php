@@ -7,6 +7,9 @@ use App\Http\Filters\V1\AuthorFilter;
 use App\Http\Resources\V1\UserResource;
 use App\Models\User;
 
+/**
+ * @group Authors
+ */
 class AuthorsController extends APIController
 {
    

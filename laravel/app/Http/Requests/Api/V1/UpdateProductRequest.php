@@ -28,7 +28,7 @@ class UpdateProductRequest extends BaseProductRequest
         ];
 
         // Only the broad ability lifts the restriction (managers)
-        if ($this->user()->tokenCan(Abilities::UpdateProduct)) {
+        if ($this->user()?->tokenCan(Abilities::UpdateProduct)) {
             $rules['data.relationships.user.data.id'] = 'sometimes|integer|exists:users,id';
         }
 

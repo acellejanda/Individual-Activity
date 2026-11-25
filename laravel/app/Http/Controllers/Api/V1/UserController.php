@@ -9,6 +9,9 @@ use App\Http\Requests\Api\V1\UpdateUserRequest;
 use App\Http\Resources\V1\UserResource;
 use App\Models\User;
 
+/**
+ * @group Users
+ */
 class UserController extends APIController
 {
     public function index(AuthorFilter $filters)

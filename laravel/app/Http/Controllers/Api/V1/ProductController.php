@@ -9,9 +9,23 @@ use App\Http\Requests\Api\V1\StoreProductRequest;
 use App\Http\Requests\Api\V1\ReplaceProductRequest;
 use App\Http\Requests\Api\V1\UpdateProductRequest;
 
+/**
+ * @group Products
+ */
 class ProductController extends APIController
 {
-    // GET /api/v1/products
+    /**
+     * List products
+     *
+     * Browse a paginated list of products with optional filters and sorting.
+     *
+     * @queryParam status string Comma-separated status codes (A, C, H, X). Example: A,H
+     * @queryParam product string Product name, with * as a wildcard. Example: *phone*
+     * @queryParam createdAt string Creation date or comma-separated date range. Example: 2026-08-01,2026-08-31
+     * @queryParam sort string Comma-separated sort fields. Prefix a field with - for descending order. Example: -createdAt,product
+     * @queryParam include string Include the author relationship. Example: author
+     * @queryParam page integer Page number. Example: 1
+     */
     public function index(ProductFilter $filters)
     {
         return ProductResource::collection(
@@ -31,6 +45,11 @@ class ProductController extends APIController
         return new ProductResource($product);
     }
 
+    /**
+     * Create a product
+     *
+     * Create a product for the author specified in the request.
+     */
     public function store(StoreProductRequest $request)
     {
         if (! $this->isAble('store', Product::class)) {

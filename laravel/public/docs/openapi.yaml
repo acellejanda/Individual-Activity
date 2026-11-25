@@ -1,0 +1,1555 @@
+openapi: 3.0.3
+info:
+  title: 'Individual Activity API Documentation'
+  description: 'Version 1 of the Individual Activity API for authentication, products, authors, and user management.'
+  version: 1.0.0
+servers:
+  -
+    url: 'http://127.0.0.1:8000'
+tags:
+  -
+    name: Authentication
+    description: ''
+  -
+    name: Authors
+    description: ''
+  -
+    name: Products
+    description: ''
+  -
+    name: 'User Products'
+    description: ''
+  -
+    name: Users
+    description: ''
+components:
+  securitySchemes:
+    default:
+      type: http
+      scheme: bearer
+      description: 'Log in with POST /api/v1/auth/login and paste the access_token here.'
+security:
+  -
+    default: []
+paths:
+  /api/v1/auth/register:
+    post:
+      summary: Register
+      operationId: register
+      description: 'Create an account and receive a Bearer token.'
+      parameters: []
+      responses:
+        422:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  errors:
+                    -
+                      status: 422
+                      message: 'The password field confirmation does not match.'
+                      source: password
+                properties:
+                  errors:
+                    type: array
+                    example:
+                      -
+                        status: 422
+                        message: 'The password field confirmation does not match.'
+                        source: password
+                    items:
+                      type: object
+                      properties:
+                        status:
+                          type: integer
+                          example: 422
+                        message:
+                          type: string
+                          example: 'The password field confirmation does not match.'
+                        source:
+                          type: string
+                          example: password
+      tags:
+        - Authentication
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                  description: 'Must not be greater than 255 characters.'
+                  example: b
+                email:
+                  type: string
+                  description: 'Must be a valid email address. Must not be greater than 255 characters.'
+                  example: zbailey@example.net
+                password:
+                  type: string
+                  description: 'Must be at least 8 characters.'
+                  example: '-0pBNvYgxw'
+              required:
+                - name
+                - email
+                - password
+      security: []
+  /api/v1/auth/login:
+    post:
+      summary: 'Log in'
+      operationId: logIn
+      description: 'Exchange your email and password for a Bearer token.'
+      parameters: []
+      responses:
+        500:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  errors:
+                    -
+                      status: 500
+                      message: 'Internal Server Error'
+                properties:
+                  errors:
+                    type: array
+                    example:
+                      -
+                        status: 500
+                        message: 'Internal Server Error'
+                    items:
+                      type: object
+                      properties:
+                        status:
+                          type: integer
+                          example: 500
+                        message:
+                          type: string
+                          example: 'Internal Server Error'
+      tags:
+        - Authentication
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                  description: 'Must be a valid email address.'
+                  example: gbailey@example.net
+                password:
+                  type: string
+                  description: ''
+                  example: '|]|{+-'
+              required:
+                - email
+                - password
+      security: []
+  /api/v1/auth/logout:
+    post:
+      summary: ''
+      operationId: postApiV1AuthLogout
+      description: ''
+      parameters: []
+      responses:
+        500:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  errors:
+                    -
+                      status: 500
+                      message: 'Internal Server Error'
+                properties:
+                  errors:
+                    type: array
+                    example:
+                      -
+                        status: 500
+                        message: 'Internal Server Error'
+                    items:
+                      type: object
+                      properties:
+                        status:
+                          type: integer
+                          example: 500
+                        message:
+                          type: string
+                          example: 'Internal Server Error'
+      tags:
+        - Authentication
+  /api/v1/auth/me:
+    get:
+      summary: ''
+      operationId: getApiV1AuthMe
+      description: ''
+      parameters: []
+      responses:
+        500:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  errors:
+                    -
+                      status: 500
+                      message: 'Internal Server Error'
+                properties:
+                  errors:
+                    type: array
+                    example:
+                      -
+                        status: 500
+                        message: 'Internal Server Error'
+                    items:
+                      type: object
+                      properties:
+                        status:
+                          type: integer
+                          example: 500
+                        message:
+                          type: string
+                          example: 'Internal Server Error'
+      tags:
+        - Authentication
+  /api/v1/auth/refresh:
+    post:
+      summary: ''
+      operationId: postApiV1AuthRefresh
+      description: ''
+      parameters: []
+      responses:
+        500:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  errors:
+                    -
+                      status: 500
+                      message: 'Internal Server Error'
+                properties:
+                  errors:
+                    type: array
+                    example:
+                      -
+                        status: 500
+                        message: 'Internal Server Error'
+                    items:
+                      type: object
+                      properties:
+                        status:
+                          type: integer
+                          example: 500
+                        message:
+                          type: string
+                          example: 'Internal Server Error'
+      tags:
+        - Authentication
+  /api/v1/authors:
+    get:
+      summary: ''
+      operationId: getApiV1Authors
+      description: ''
+      parameters: []
+      responses:
+        500:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  errors:
+                    -
+                      status: 500
+                      message: 'Internal Server Error'
+                properties:
+                  errors:
+                    type: array
+                    example:
+                      -
+                        status: 500
+                        message: 'Internal Server Error'
+                    items:
+                      type: object
+                      properties:
+                        status:
+                          type: integer
+                          example: 500
+                        message:
+                          type: string
+                          example: 'Internal Server Error'
+      tags:
+        - Authors
+  '/api/v1/authors/{id}':
+    get:
+      summary: ''
+      operationId: getApiV1AuthorsId
+      description: ''
+      parameters: []
+      responses:
+        500:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  errors:
+                    -
+                      status: 500
+                      message: 'Internal Server Error'
+                properties:
+                  errors:
+                    type: array
+                    example:
+                      -
+                        status: 500
+                        message: 'Internal Server Error'
+                    items:
+                      type: object
+                      properties:
+                        status:
+                          type: integer
+                          example: 500
+                        message:
+                          type: string
+                          example: 'Internal Server Error'
+      tags:
+        - Authors
+    parameters:
+      -
+        in: path
+        name: id
+        description: 'The ID of the author.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+  /api/v1/products:
+    get:
+      summary: 'List products'
+      operationId: listProducts
+      description: 'Browse a paginated list of products with optional filters and sorting.'
+      parameters:
+        -
+          in: query
+          name: status
+          description: 'Comma-separated status codes (A, C, H, X).'
+          example: 'A,H'
+          required: false
+          schema:
+            type: string
+            description: 'Comma-separated status codes (A, C, H, X).'
+            example: 'A,H'
+        -
+          in: query
+          name: product
+          description: 'Product name, with * as a wildcard.'
+          example: '*phone*'
+          required: false
+          schema:
+            type: string
+            description: 'Product name, with * as a wildcard.'
+            example: '*phone*'
+        -
+          in: query
+          name: createdAt
+          description: 'Creation date or comma-separated date range.'
+          example: '2026-08-01,2026-08-31'
+          required: false
+          schema:
+            type: string
+            description: 'Creation date or comma-separated date range.'
+            example: '2026-08-01,2026-08-31'
+        -
+          in: query
+          name: sort
+          description: 'Comma-separated sort fields. Prefix a field with - for descending order.'
+          example: '-createdAt,product'
+          required: false
+          schema:
+            type: string
+            description: 'Comma-separated sort fields. Prefix a field with - for descending order.'
+            example: '-createdAt,product'
+        -
+          in: query
+          name: include
+          description: 'Include the author relationship.'
+          example: author
+          required: false
+          schema:
+            type: string
+            description: 'Include the author relationship.'
+            example: author
+        -
+          in: query
+          name: page
+          description: 'Page number.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Page number.'
+            example: 1
+      responses:
+        500:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  errors:
+                    -
+                      status: 500
+                      message: 'Internal Server Error'
+                properties:
+                  errors:
+                    type: array
+                    example:
+                      -
+                        status: 500
+                        message: 'Internal Server Error'
+                    items:
+                      type: object
+                      properties:
+                        status:
+                          type: integer
+                          example: 500
+                        message:
+                          type: string
+                          example: 'Internal Server Error'
+      tags:
+        - Products
+    post:
+      summary: 'Create a product'
+      operationId: createAProduct
+      description: 'Create a product for the author specified in the request.'
+      parameters: []
+      responses:
+        500:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  errors:
+                    -
+                      status: 500
+                      message: 'Internal Server Error'
+                properties:
+                  errors:
+                    type: array
+                    example:
+                      -
+                        status: 500
+                        message: 'Internal Server Error'
+                    items:
+                      type: object
+                      properties:
+                        status:
+                          type: integer
+                          example: 500
+                        message:
+                          type: string
+                          example: 'Internal Server Error'
+      tags:
+        - Products
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: object
+                  description: ''
+                  example: []
+                  properties:
+                    attributes:
+                      type: object
+                      description: ''
+                      example: []
+                      properties:
+                        product:
+                          type: string
+                          description: 'The name of the product.'
+                          example: 'Wireless keyboard'
+                        description:
+                          type: string
+                          description: 'A description of the product.'
+                          example: 'A compact wireless keyboard with backlit keys.'
+                        status:
+                          type: string
+                          description: 'The product status. Allowed values are A, C, H, and X.'
+                          example: A
+                          enum:
+                            - A
+                            - C
+                            - H
+                            - X
+                      required:
+                        - product
+                        - description
+                        - status
+                    relationships:
+                      type: object
+                      description: ''
+                      example: []
+                      properties:
+                        user:
+                          type: object
+                          description: ''
+                          example: []
+                          properties:
+                            data:
+                              type: object
+                              description: ''
+                              example: []
+                              properties:
+                                id:
+                                  type: integer
+                                  description: 'The ID of the user who will own the product. Must match an existing stored value.'
+                                  example: 1
+                              required:
+                                - id
+                  required:
+                    - attributes
+              required:
+                - data
+  '/api/v1/products/{id}':
+    get:
+      summary: ''
+      operationId: getApiV1ProductsId
+      description: ''
+      parameters: []
+      responses:
+        500:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  errors:
+                    -
+                      status: 500
+                      message: 'Internal Server Error'
+                properties:
+                  errors:
+                    type: array
+                    example:
+                      -
+                        status: 500
+                        message: 'Internal Server Error'
+                    items:
+                      type: object
+                      properties:
+                        status:
+                          type: integer
+                          example: 500
+                        message:
+                          type: string
+                          example: 'Internal Server Error'
+      tags:
+        - Products
+    delete:
+      summary: "DELETE /api/v1/products/{product}\nDeletes the product. A missing product never reaches this method: Laravel answers 404."
+      operationId: dELETEapiv1productsproductDeletesTheProductAMissingProductNeverReachesThisMethodLaravelAnswers404
+      description: ''
+      parameters: []
+      responses:
+        500:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  errors:
+                    -
+                      status: 500
+                      message: 'Internal Server Error'
+                properties:
+                  errors:
+                    type: array
+                    example:
+                      -
+                        status: 500
+                        message: 'Internal Server Error'
+                    items:
+                      type: object
+                      properties:
+                        status:
+                          type: integer
+                          example: 500
+                        message:
+                          type: string
+                          example: 'Internal Server Error'
+      tags:
+        - Products
+    parameters:
+      -
+        in: path
+        name: id
+        description: 'The ID of the product.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+  '/api/v1/products/{product_id}':
+    put:
+      summary: "PUT /api/v1/products/{product}\nReplaces the whole product: every field must be sent (see ReplaceProductRequest)."
+      operationId: pUTapiv1productsproductReplacesTheWholeProductEveryFieldMustBeSentseeReplaceProductRequest
+      description: ''
+      parameters: []
+      responses:
+        500:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  errors:
+                    -
+                      status: 500
+                      message: 'Internal Server Error'
+                properties:
+                  errors:
+                    type: array
+                    example:
+                      -
+                        status: 500
+                        message: 'Internal Server Error'
+                    items:
+                      type: object
+                      properties:
+                        status:
+                          type: integer
+                          example: 500
+                        message:
+                          type: string
+                          example: 'Internal Server Error'
+      tags:
+        - Products
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: object
+                  description: ''
+                  example: []
+                  properties:
+                    attributes:
+                      type: object
+                      description: ''
+                      example: []
+                      properties:
+                        product:
+                          type: string
+                          description: ''
+                          example: architecto
+                        description:
+                          type: string
+                          description: ''
+                          example: 'Eius et animi quos velit et.'
+                        status:
+                          type: string
+                          description: ''
+                          example: A
+                          enum:
+                            - A
+                            - C
+                            - H
+                            - X
+                      required:
+                        - product
+                        - description
+                        - status
+                    relationships:
+                      type: object
+                      description: ''
+                      example: []
+                      properties:
+                        user:
+                          type: object
+                          description: ''
+                          example: []
+                          properties:
+                            data:
+                              type: object
+                              description: ''
+                              example: []
+                              properties:
+                                id:
+                                  type: integer
+                                  description: 'Must match an existing stored value.'
+                                  example: 16
+                              required:
+                                - id
+                          required:
+                            - data
+                      required:
+                        - user
+                  required:
+                    - attributes
+                    - relationships
+              required:
+                - data
+    patch:
+      summary: "PATCH /api/v1/products/{product}\nUpdates only the fields that were sent, but only if the policy allows it."
+      operationId: pATCHapiv1productsproductUpdatesOnlyTheFieldsThatWereSentButOnlyIfThePolicyAllowsIt
+      description: ''
+      parameters: []
+      responses:
+        500:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  errors:
+                    -
+                      status: 500
+                      message: 'Internal Server Error'
+                properties:
+                  errors:
+                    type: array
+                    example:
+                      -
+                        status: 500
+                        message: 'Internal Server Error'
+                    items:
+                      type: object
+                      properties:
+                        status:
+                          type: integer
+                          example: 500
+                        message:
+                          type: string
+                          example: 'Internal Server Error'
+      tags:
+        - Products
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: object
+                  description: ''
+                  example: []
+                  properties:
+                    attributes:
+                      type: object
+                      description: ''
+                      example: []
+                      properties:
+                        product:
+                          type: string
+                          description: ''
+                          example: architecto
+                        description:
+                          type: string
+                          description: ''
+                          example: 'Eius et animi quos velit et.'
+                        status:
+                          type: string
+                          description: ''
+                          example: A
+                          enum:
+                            - A
+                            - C
+                            - H
+                            - X
+                    relationships:
+                      type: object
+                      description: ''
+                      example: []
+                      properties:
+                        user:
+                          type: object
+                          description: ''
+                          example: []
+                          properties:
+                            data:
+                              type: object
+                              description: ''
+                              example: []
+                              properties:
+                                id:
+                                  type: string
+                                  description: ''
+                                  example: null
+    parameters:
+      -
+        in: path
+        name: product_id
+        description: 'The ID of the product.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+  '/api/v1/users/{user_id}/products':
+    get:
+      summary: "GET /api/v1/users/{user}/products\nLists only this user's products. All ProductFilter parameters work here too."
+      operationId: gETapiv1usersuserproductsListsOnlyThisUsersProductsAllProductFilterParametersWorkHereToo
+      description: ''
+      parameters: []
+      responses:
+        500:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  errors:
+                    -
+                      status: 500
+                      message: 'Internal Server Error'
+                properties:
+                  errors:
+                    type: array
+                    example:
+                      -
+                        status: 500
+                        message: 'Internal Server Error'
+                    items:
+                      type: object
+                      properties:
+                        status:
+                          type: integer
+                          example: 500
+                        message:
+                          type: string
+                          example: 'Internal Server Error'
+      tags:
+        - 'User Products'
+    post:
+      summary: "POST /api/v1/users/{user}/products\nCreates a product for the user named in the URL."
+      operationId: pOSTapiv1usersuserproductsCreatesAProductForTheUserNamedInTheURL
+      description: ''
+      parameters: []
+      responses:
+        500:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  errors:
+                    -
+                      status: 500
+                      message: 'Internal Server Error'
+                properties:
+                  errors:
+                    type: array
+                    example:
+                      -
+                        status: 500
+                        message: 'Internal Server Error'
+                    items:
+                      type: object
+                      properties:
+                        status:
+                          type: integer
+                          example: 500
+                        message:
+                          type: string
+                          example: 'Internal Server Error'
+      tags:
+        - 'User Products'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: object
+                  description: ''
+                  example: []
+                  properties:
+                    attributes:
+                      type: object
+                      description: ''
+                      example: []
+                      properties:
+                        product:
+                          type: string
+                          description: 'The name of the product.'
+                          example: 'Wireless keyboard'
+                        description:
+                          type: string
+                          description: 'A description of the product.'
+                          example: 'A compact wireless keyboard with backlit keys.'
+                        status:
+                          type: string
+                          description: 'The product status. Allowed values are A, C, H, and X.'
+                          example: A
+                          enum:
+                            - A
+                            - C
+                            - H
+                            - X
+                      required:
+                        - product
+                        - description
+                        - status
+                  required:
+                    - attributes
+                user:
+                  type: integer
+                  description: 'The author ID taken from the URL. Must match an existing stored value.'
+                  example: 1
+              required:
+                - data
+                - user
+    parameters:
+      -
+        in: path
+        name: user_id
+        description: 'The ID of the user.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+  '/api/v1/users/{user_id}/products/{id}':
+    delete:
+      summary: "DELETE /api/v1/users/{user}/products/{product}\nDeletes the product. The scoped binding returns 404 if it is not this user's product."
+      operationId: dELETEapiv1usersuserproductsproductDeletesTheProductTheScopedBindingReturns404IfItIsNotThisUsersProduct
+      description: ''
+      parameters: []
+      responses:
+        500:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  errors:
+                    -
+                      status: 500
+                      message: 'Internal Server Error'
+                properties:
+                  errors:
+                    type: array
+                    example:
+                      -
+                        status: 500
+                        message: 'Internal Server Error'
+                    items:
+                      type: object
+                      properties:
+                        status:
+                          type: integer
+                          example: 500
+                        message:
+                          type: string
+                          example: 'Internal Server Error'
+      tags:
+        - 'User Products'
+    parameters:
+      -
+        in: path
+        name: user_id
+        description: 'The ID of the user.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+      -
+        in: path
+        name: id
+        description: 'The ID of the product.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+  '/api/v1/users/{user_id}/products/{product_id}':
+    put:
+      summary: "PUT /api/v1/users/{user}/products/{product}\nReplaces the whole product (managers only)."
+      operationId: pUTapiv1usersuserproductsproductReplacesTheWholeProductmanagersOnly
+      description: ''
+      parameters: []
+      responses:
+        500:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  errors:
+                    -
+                      status: 500
+                      message: 'Internal Server Error'
+                properties:
+                  errors:
+                    type: array
+                    example:
+                      -
+                        status: 500
+                        message: 'Internal Server Error'
+                    items:
+                      type: object
+                      properties:
+                        status:
+                          type: integer
+                          example: 500
+                        message:
+                          type: string
+                          example: 'Internal Server Error'
+      tags:
+        - 'User Products'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: object
+                  description: ''
+                  example: []
+                  properties:
+                    attributes:
+                      type: object
+                      description: ''
+                      example: []
+                      properties:
+                        product:
+                          type: string
+                          description: ''
+                          example: architecto
+                        description:
+                          type: string
+                          description: ''
+                          example: 'Eius et animi quos velit et.'
+                        status:
+                          type: string
+                          description: ''
+                          example: X
+                          enum:
+                            - A
+                            - C
+                            - H
+                            - X
+                      required:
+                        - product
+                        - description
+                        - status
+                    relationships:
+                      type: object
+                      description: ''
+                      example: []
+                      properties:
+                        user:
+                          type: object
+                          description: ''
+                          example: []
+                          properties:
+                            data:
+                              type: object
+                              description: ''
+                              example: []
+                              properties:
+                                id:
+                                  type: integer
+                                  description: 'Must match an existing stored value.'
+                                  example: 16
+                              required:
+                                - id
+                          required:
+                            - data
+                      required:
+                        - user
+                  required:
+                    - attributes
+                    - relationships
+              required:
+                - data
+    patch:
+      summary: "PATCH /api/v1/users/{user}/products/{product}\nUpdates only the fields that were sent."
+      operationId: pATCHapiv1usersuserproductsproductUpdatesOnlyTheFieldsThatWereSent
+      description: ''
+      parameters: []
+      responses:
+        500:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  errors:
+                    -
+                      status: 500
+                      message: 'Internal Server Error'
+                properties:
+                  errors:
+                    type: array
+                    example:
+                      -
+                        status: 500
+                        message: 'Internal Server Error'
+                    items:
+                      type: object
+                      properties:
+                        status:
+                          type: integer
+                          example: 500
+                        message:
+                          type: string
+                          example: 'Internal Server Error'
+      tags:
+        - 'User Products'
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: object
+                  description: ''
+                  example: []
+                  properties:
+                    attributes:
+                      type: object
+                      description: ''
+                      example: []
+                      properties:
+                        product:
+                          type: string
+                          description: ''
+                          example: architecto
+                        description:
+                          type: string
+                          description: ''
+                          example: 'Eius et animi quos velit et.'
+                        status:
+                          type: string
+                          description: ''
+                          example: H
+                          enum:
+                            - A
+                            - C
+                            - H
+                            - X
+                    relationships:
+                      type: object
+                      description: ''
+                      example: []
+                      properties:
+                        user:
+                          type: object
+                          description: ''
+                          example: []
+                          properties:
+                            data:
+                              type: object
+                              description: ''
+                              example: []
+                              properties:
+                                id:
+                                  type: string
+                                  description: ''
+                                  example: null
+    parameters:
+      -
+        in: path
+        name: user_id
+        description: 'The ID of the user.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+      -
+        in: path
+        name: product_id
+        description: 'The ID of the product.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+  /api/v1/users:
+    get:
+      summary: ''
+      operationId: getApiV1Users
+      description: ''
+      parameters: []
+      responses:
+        500:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  errors:
+                    -
+                      status: 500
+                      message: 'Internal Server Error'
+                properties:
+                  errors:
+                    type: array
+                    example:
+                      -
+                        status: 500
+                        message: 'Internal Server Error'
+                    items:
+                      type: object
+                      properties:
+                        status:
+                          type: integer
+                          example: 500
+                        message:
+                          type: string
+                          example: 'Internal Server Error'
+      tags:
+        - Users
+    post:
+      summary: ''
+      operationId: postApiV1Users
+      description: ''
+      parameters: []
+      responses:
+        500:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  errors:
+                    -
+                      status: 500
+                      message: 'Internal Server Error'
+                properties:
+                  errors:
+                    type: array
+                    example:
+                      -
+                        status: 500
+                        message: 'Internal Server Error'
+                    items:
+                      type: object
+                      properties:
+                        status:
+                          type: integer
+                          example: 500
+                        message:
+                          type: string
+                          example: 'Internal Server Error'
+      tags:
+        - Users
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: object
+                  description: ''
+                  example: []
+                  properties:
+                    attributes:
+                      type: object
+                      description: ''
+                      example: []
+                      properties:
+                        name:
+                          type: string
+                          description: ''
+                          example: architecto
+                        email:
+                          type: string
+                          description: 'Must be a valid email address.'
+                          example: zbailey@example.net
+                        isManager:
+                          type: boolean
+                          description: ''
+                          example: true
+                        password:
+                          type: string
+                          description: 'Must be at least 8 characters.'
+                          example: '-0pBNvYgxw'
+                      required:
+                        - name
+                        - email
+                        - isManager
+                        - password
+                  required:
+                    - attributes
+              required:
+                - data
+  '/api/v1/users/{id}':
+    get:
+      summary: ''
+      operationId: getApiV1UsersId
+      description: ''
+      parameters: []
+      responses:
+        500:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  errors:
+                    -
+                      status: 500
+                      message: 'Internal Server Error'
+                properties:
+                  errors:
+                    type: array
+                    example:
+                      -
+                        status: 500
+                        message: 'Internal Server Error'
+                    items:
+                      type: object
+                      properties:
+                        status:
+                          type: integer
+                          example: 500
+                        message:
+                          type: string
+                          example: 'Internal Server Error'
+      tags:
+        - Users
+    delete:
+      summary: ''
+      operationId: deleteApiV1UsersId
+      description: ''
+      parameters: []
+      responses:
+        500:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  errors:
+                    -
+                      status: 500
+                      message: 'Internal Server Error'
+                properties:
+                  errors:
+                    type: array
+                    example:
+                      -
+                        status: 500
+                        message: 'Internal Server Error'
+                    items:
+                      type: object
+                      properties:
+                        status:
+                          type: integer
+                          example: 500
+                        message:
+                          type: string
+                          example: 'Internal Server Error'
+      tags:
+        - Users
+    parameters:
+      -
+        in: path
+        name: id
+        description: 'The ID of the user.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+  '/api/v1/users/{user_id}':
+    put:
+      summary: ''
+      operationId: putApiV1UsersUser_id
+      description: ''
+      parameters: []
+      responses:
+        500:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  errors:
+                    -
+                      status: 500
+                      message: 'Internal Server Error'
+                properties:
+                  errors:
+                    type: array
+                    example:
+                      -
+                        status: 500
+                        message: 'Internal Server Error'
+                    items:
+                      type: object
+                      properties:
+                        status:
+                          type: integer
+                          example: 500
+                        message:
+                          type: string
+                          example: 'Internal Server Error'
+      tags:
+        - Users
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: object
+                  description: ''
+                  example: []
+                  properties:
+                    attributes:
+                      type: object
+                      description: ''
+                      example: []
+                      properties:
+                        name:
+                          type: string
+                          description: ''
+                          example: architecto
+                        email:
+                          type: string
+                          description: 'Must be a valid email address.'
+                          example: zbailey@example.net
+                        isManager:
+                          type: boolean
+                          description: ''
+                          example: false
+                        password:
+                          type: string
+                          description: 'Must be at least 8 characters.'
+                          example: '-0pBNvYgxw'
+                      required:
+                        - name
+                        - email
+                        - isManager
+                        - password
+                  required:
+                    - attributes
+              required:
+                - data
+    patch:
+      summary: ''
+      operationId: patchApiV1UsersUser_id
+      description: ''
+      parameters: []
+      responses:
+        500:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  errors:
+                    -
+                      status: 500
+                      message: 'Internal Server Error'
+                properties:
+                  errors:
+                    type: array
+                    example:
+                      -
+                        status: 500
+                        message: 'Internal Server Error'
+                    items:
+                      type: object
+                      properties:
+                        status:
+                          type: integer
+                          example: 500
+                        message:
+                          type: string
+                          example: 'Internal Server Error'
+      tags:
+        - Users
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: object
+                  description: ''
+                  example: []
+                  properties:
+                    attributes:
+                      type: object
+                      description: ''
+                      example: []
+                      properties:
+                        name:
+                          type: string
+                          description: ''
+                          example: architecto
+                        email:
+                          type: string
+                          description: 'Must be a valid email address.'
+                          example: zbailey@example.net
+                        isManager:
+                          type: boolean
+                          description: ''
+                          example: false
+                        password:
+                          type: string
+                          description: 'Must be at least 8 characters.'
+                          example: '-0pBNvYgxw'
+    parameters:
+      -
+        in: path
+        name: user_id
+        description: 'The ID of the user.'
+        example: 1
+        required: true
+        schema:
+          type: integer

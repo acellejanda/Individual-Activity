@@ -13,6 +13,9 @@ use App\Models\User;
 /**
  * Products that belong to one user: /api/v1/users/{user}/products
  */
+/**
+ * @group User Products
+ */
 class UserProductsController extends APIController
 {
     /**
