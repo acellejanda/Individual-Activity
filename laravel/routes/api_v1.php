@@ -18,7 +18,7 @@ Route::prefix('auth')->group(function () {
 Route::middleware('auth:api')->group(function () {
 
     Route::apiResource('products', ProductController::class)
-        ->only(['index', 'show']);
+        ->only(['index', 'show', 'store']);
 
     Route::apiResource('authors', AuthorsController::class)
         ->only(['index', 'show']);

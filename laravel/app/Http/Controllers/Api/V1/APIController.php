@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
+use App\Traits\ApiResponses;
 
 /**
  * Base class for version 1 API controllers.
@@ -10,6 +11,9 @@ use App\Http\Controllers\Controller;
  */
 class APIController extends Controller
 {
+    // Gives every controller that extends this class the ok(), success() and error() helpers
+    use ApiResponses;
+
     /**
      * Check whether the client requested a relationship.
      *
