@@ -7,6 +7,14 @@ namespace App\Http\Filters\V1;
  */
 class ProductFilter extends QueryFilter
 {
+    // The columns clients may sort products by
+    protected array $sortable = [
+        'product',
+        'status',
+        'createdAt' => 'created_at',
+        'updatedAt' => 'updated_at',
+    ];
+
     /**
      * Filter by creation date.
      * Example: ?createdAt=2026-08-19

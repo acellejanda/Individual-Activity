@@ -17,6 +17,9 @@ abstract class QueryFilter
     // Incoming request
     protected Request $request;
 
+    // Child classes define sortable columns and aliases, e.g. 'createdAt' => 'created_at'.
+    protected array $sortable = [];
+
     public function __construct(Request $request)
     {
         $this->request = $request;
@@ -41,5 +44,26 @@ abstract class QueryFilter
         }
 
         return $builder;
+    }
+
+    protected function sort($value): void
+    {
+        $sortAttributes = explode(',', $value);
+
+        foreach ($sortAttributes as $sortAttribute) {
+            $direction = 'asc';
+
+            if (str_starts_with($sortAttribute, '-')) {
+                $direction = 'desc';
+                $sortAttribute = substr($sortAttribute, 1);
+            }
+
+            if (! in_array($sortAttribute, $this->sortable, true) && ! array_key_exists($sortAttribute, $this->sortable)) {
+                continue;
+            }
+
+            $columnName = $this->sortable[$sortAttribute] ?? $sortAttribute;
+            $this->builder->orderBy($columnName, $direction);
+        }
     }
 }
