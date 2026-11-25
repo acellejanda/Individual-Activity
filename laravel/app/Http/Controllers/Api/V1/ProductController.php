@@ -33,6 +33,10 @@ class ProductController extends APIController
 
     public function store(StoreProductRequest $request)
     {
+        if (! $this->isAble('store', Product::class)) {
+            return $this->notAuthorized('You are not authorized to create that resource.');
+        }
+
         return new ProductResource(Product::create($request->mappedAttributes()));
     }
 
@@ -42,6 +46,10 @@ class ProductController extends APIController
      */
     public function destroy(Product $product)
     {
+        if (! $this->isAble('delete', $product)) {
+            return $this->notAuthorized('You are not authorized to delete that resource.');
+        }
+
         $product->delete();
 
         return $this->ok('Product successfully deleted');
@@ -53,6 +61,10 @@ class ProductController extends APIController
      */
     public function replace(ReplaceProductRequest $request, Product $product)
     {
+        if (! $this->isAble('replace', $product)) {
+            return $this->notAuthorized('You are not authorized to replace that resource.');
+        }
+
         $product->update($request->mappedAttributes());
 
         return new ProductResource($product);
