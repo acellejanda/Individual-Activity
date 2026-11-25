@@ -33,15 +33,23 @@ trait ApiResponses
     }
 
     /**
-     * Error response with a single message (for example "Invalid credentials").
-     * Step 25 extends this method so it can also return a list of errors.
+     * Return one or more errors in the API error format.
      */
-    protected function error(string $message, int $statusCode): JsonResponse
+    protected function error(string|array $errors = [], ?int $statusCode = null): JsonResponse
     {
-        return response()->json([
-            'message' => $message,
-            'status'  => $statusCode,
-        ], $statusCode);
+        if (is_string($errors)) {
+            $errors = [['message' => $errors]];
+        } elseif (isset($errors['message'])) {
+            $errors = [$errors];
+        }
+
+        $statusCode ??= (int) ($errors[0]['status'] ?? 500);
+
+        foreach ($errors as &$error) {
+            $error['status'] ??= $statusCode;
+        }
+
+        return response()->json(['errors' => $errors], $statusCode);
     }
 
     /**
