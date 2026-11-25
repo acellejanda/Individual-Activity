@@ -15,7 +15,7 @@ class UpdateProductRequest extends BaseProductRequest
     }
 
     /**
-     * Validation rules for updating a product.
+     * Validation rules for updating a product (deny by default).
      */
     public function rules(): array
     {
@@ -23,12 +23,13 @@ class UpdateProductRequest extends BaseProductRequest
             'data.attributes.product' => 'sometimes|string',
             'data.attributes.description' => 'sometimes|string',
             'data.attributes.status' => 'sometimes|string|in:A,C,H,X',
-            'data.relationships.user.data.id' => 'sometimes|integer|exists:users,id',
+            // Default: nobody may change the author
+            'data.relationships.user.data.id' => 'prohibited',
         ];
 
-        // Users who may only update their own products cannot change the author
-        if ($this->user()->tokenCan(Abilities::UpdateOwnProduct)) {
-            $rules['data.relationships.user.data.id'] = 'prohibited';
+        // Only the broad ability lifts the restriction (managers)
+        if ($this->user()->tokenCan(Abilities::UpdateProduct)) {
+            $rules['data.relationships.user.data.id'] = 'sometimes|integer|exists:users,id';
         }
 
         return $rules;
